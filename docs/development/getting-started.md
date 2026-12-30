@@ -39,7 +39,7 @@ admin. Notebook screens are still at the design stage.
 | `make test` | Run the Django suite. Narrow with `make test TESTS=spindle.core.tests.DatabaseTests`. |
 | `make lint` | Run Ruff linting and check formatting without edits. |
 | `make format` | Format Python files in the checkout. Check the diff. |
-| `make typecheck` | Run strict mypy with Django stubs. |
+| `make typecheck` | Run strict mypy with the Django plugin. Compose supplies the settings environment. |
 | `make docs` | Check local Markdown links, anchors and reference definitions offline. |
 | `make check` | Verify the lock, Ruff, typing, documentation, Django configuration, migration consistency and tests with branch coverage. |
 | `make secrets` | Scan local Git history and staged changes with Gitleaks. Review untracked and unstaged files yourself. |
@@ -60,7 +60,8 @@ and enable the extension in it. Compose keeps its own database private.
 Set `POSTGRES_PASSWORD` in the shell from a local secret source. Defaults are
 database and role `spindle` at `127.0.0.1:5432`. Override host, port, name
 or role as needed. Export a stable private `DJANGO_SECRET_KEY` or generate
-one for this session. Keep secrets out of shell history. These commands use
+one for this session. Keep secrets out of shell history. The mypy plugin
+also imports Django settings and needs both variables. These commands use
 the host database.
 
 ```sh

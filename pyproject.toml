@@ -30,9 +30,13 @@ extend-exclude = ["**/migrations/*"]
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.mypy]
+plugins = ["mypy_django_plugin.main"]
 files = ["manage.py", "spindle"]
 exclude = ["/migrations/"]
 strict = true
+
+[tool.django-stubs]
+django_settings_module = "spindle.settings"
 
 [tool.coverage.run]
 branch = true

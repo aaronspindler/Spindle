@@ -9,6 +9,9 @@ Use the smallest change that preserves the writer's ability to recover their wor
   types and explicit return types. Prefer concrete values. Validate untyped
   input at the edge. Narrow exceptions to failures the caller can handle.
   Avoid broad type suppressions. Explain any unavoidable local exception.
+- Keep ordinary Django field declarations. The django-stubs plugin loads
+  settings and the app registry to infer model and manager types. Keep imports
+  and app startup free of database queries, network calls and file writes.
 - Keep request parsing, method checks, authentication and response rendering
   in views. Use Django forms for validation and the ORM for data access.
   Scope lookups to the authorized owner before selecting an object. Check
