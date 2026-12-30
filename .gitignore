@@ -1,0 +1,38 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private notebook data and development databases
+/data/
+/media/
+/vault/
+/scans/
+/backups/
+/pilot/
+*.sqlite3*
+*.dump
+*.sql.gz
+
+# Python environments, caches, packaging and test output
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+staticfiles/
+*.log
+
+# Editor and operating system state
+.DS_Store
+.idea/
+.vscode/
+*.swp

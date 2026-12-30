@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spindle · Development</title>
+    <style>
+      :root { color: #33213c; background: #faf7ef; font: 1rem/1.6 system-ui, sans-serif; }
+      body { margin: 0; min-height: 100svh; display: grid; place-items: center; }
+      main { max-width: 34rem; padding: 2rem; }
+      h1 { font: 500 clamp(3.5rem, 14vw, 6rem)/1.05 Georgia, serif; letter-spacing: -.06em; margin: 0; }
+      .motto { font: italic 1.35rem/1.4 Georgia, serif; margin: .7rem 0 2.8rem; }
+      small { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; }
+      .state { padding: 1rem 0; border-block: 1px solid #ded4cd; }
+      .state::before { content: ""; display: inline-block; width: .55rem; height: .55rem;
+        border-radius: 50%; background: #a94d29; margin-right: .55rem; }
+      .ready::before { background: #39705b; }
+      nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+      a { color: #632f77; text-underline-offset: .25em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>Local development</small>
+      <h1>Spindle</h1>
+      <p class="motto">Write on paper. Follow the thread.</p>
+      <p class="state{% if ready %} ready{% endif %}">
+        {% if ready %}PostgreSQL and pgvector are ready{% else %}Check the database and migrations{% endif %}
+      </p>
+      <p>Page capture is the first planned feature. Keep personal scans outside this development environment.</p>
+      <nav>
+        <a href="https://github.com/aaronspindler/Spindle/blob/main/docs/roadmap.md">Roadmap</a>
+        <a href="{% url 'admin:index' %}">Django admin</a>
+        <a href="{% url 'health' %}">Health check</a>
+      </nav>
+    </main>
+  </body>
+</html>

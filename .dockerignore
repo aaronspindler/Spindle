@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!.python-version
+!LICENSE
+!manage.py
+!spindle/
+!spindle/**
+!scripts/
+!scripts/**
+**/__pycache__/
+**/*.pyc

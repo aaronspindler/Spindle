@@ -1,0 +1,43 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: spindle
+      POSTGRES_USER: spindle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make init first}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "spindle", "-d", "spindle"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  web:
+    build: .
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run make init first}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
+      POSTGRES_HOST: db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make init first}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SPINDLE_PORT:-8000}:8000"
+    volumes:
+      - ./spindle:/app/spindle
+    command:
+      - sh
+      - -ec
+      - |
+        python manage.py migrate --noinput
+        exec python manage.py runserver 0.0.0.0:8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/', timeout=4)"]
+      interval: 4s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  postgres:

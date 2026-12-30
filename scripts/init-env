@@ -1,0 +1,11 @@
+#!/bin/sh
+# Only create a missing .env. Never replace a developer's credentials.
+set -eu
+if [ -e .env ]; then
+    exit 0
+fi
+umask 077
+key=$(openssl rand -hex 48)
+password=$(openssl rand -hex 24)
+set -C
+printf 'DJANGO_SECRET_KEY=%s\nPOSTGRES_PASSWORD=%s\n' "$key" "$password" > .env
