@@ -4,6 +4,10 @@ set -eu
 uv lock --check
 ruff check .
 ruff format --check .
+mypy
+# In Compose the checkout is mounted read-only, outside the app image.
+(cd "${1:-.}" && rumdl check --no-cache .)
 python manage.py check
 python manage.py makemigrations --check --dry-run
-python manage.py test
+coverage run -m manage test
+coverage report

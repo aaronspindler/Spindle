@@ -11,7 +11,13 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["ruff>=0.11,<1"]
+dev = [
+    "coverage>=7.10,<8",
+    "django-stubs>=5.2,<5.3",
+    "mypy>=1.15,<2",
+    "ruff>=0.11,<1",
+    "rumdl>=0.4,<1",
+]
 
 [tool.uv]
 package = false
@@ -22,3 +28,20 @@ extend-exclude = ["**/migrations/*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+files = ["manage.py", "spindle"]
+exclude = ["/migrations/"]
+strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["spindle"]
+omit = ["*/migrations/*", "*/tests.py", "*/tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+[tool.rumdl]
+enable = ["MD042", "MD051", "MD052", "MD057"]

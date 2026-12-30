@@ -8,21 +8,29 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Start development stack and wait for health checks
+      - name: Scan Git history for secrets
+        run: make secrets
+      - name: Build, migrate and wait for both services
+        id: stack
         run: make up
-      - name: Check formatting, lint, migrations and tests
-        run: docker compose exec -T web sh scripts/check
-      - name: Show service logs on failure
-        if: failure()
-        run: docker compose logs --no-color
-      - name: Stop development stack
-        if: always()
+      - name: Verify lock, Python, docs, Django, migrations and tests
+        run: make check
+      - name: Show service status on failure
+        if: failure() && steps.stack.outcome != 'skipped'
+        run: docker compose ps --all
+      - name: Remove the disposable CI stack
+        if: always() && steps.stack.outcome != 'skipped'
         run: docker compose down --volumes

@@ -1,12 +1,12 @@
+# Development image inputs only. Keep photos, vaults, .env and Git metadata out.
 **
 !pyproject.toml
 !uv.lock
 !.python-version
 !LICENSE
 !manage.py
-!spindle/
-!spindle/**
-!scripts/
-!scripts/**
-**/__pycache__/
-**/*.pyc
+!spindle/**/*.py
+!spindle/**/*.html
+!spindle/**/*.css
+!scripts/check
+!scripts/init-env
