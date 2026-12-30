@@ -15,10 +15,12 @@ stop. Make can create `.env`, build images or start PostgreSQL.
    `make test TESTS=spindle.core.tests.DatabaseTests` for the database path.
    Use the changed app's test label. For agent changes, check
    [discovery](../../../docs/development/agents.md#checking-discovery).
-2. Exercise any behavior outside the suite. Examples include a migration
-   upgrade on a disposable database, a replay after restart with an original
-   hash comparison, or the [interface checks](../../../DESIGN.md#review-before-shipping-a-surface).
-   Use synthetic data and preserve volumes.
+2. Exercise affected paths with synthetic data. Try [setup changes](../../../docs/deployment/configuration.md)
+   with defaults and test upgrades on an isolated stack. For storage changes,
+   compare original hashes after restart and replay. Preserve volumes.
+   For [UI changes](../../../DESIGN.md#review-before-shipping-a-surface),
+   follow an error and retry at phone width. Check focus, retained input
+   and the saved result. Verify local work with optional integrations off.
 3. Run `make check` before handoff. Before committing, screen staged paths
    and run `make secrets`. Keep uncertain files for private review. For safe,
    in-scope files, run `git diff --cached --check -- <path>` for whitespace

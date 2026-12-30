@@ -1,21 +1,26 @@
 # Spindle skills and reviewers
 
-These optional Codex tools live in the checkout. They use the same
-[contributor workflow](../../CONTRIBUTING.md) as a manual change.
-The `spindle` prefix keeps them distinct from personal tools.
+Start with [Keep Spindle simple](../../AGENTS.md#keep-spindle-simple).
+These optional Codex tools follow the [contributor workflow](../../CONTRIBUTING.md).
+Use only the ones that help answer a specific question.
+
+For example, suppose the connection drops just after Spindle saves a photo.
+The writer should be able to retry from the same notebook and page, see
+one saved scan and reopen it. A Django form, PostgreSQL and private local
+storage are enough. That flow needs no queue, model setup or vault connection.
 
 ## Choose a skill
 
-Mention a skill by name or let Codex select one for the task. Each works
-independently. For example, ask “Use `$spindle-plan` to scope issue #1 and
-show how to demonstrate recovery after restart. Keep this read-only.”
+Mention a skill by name or let Codex select one. For example, “Use
+`$spindle-plan` to find the simplest way to meet #1 on one host. Show how
+to verify the photo survives a restart. Keep this read-only.”
 
 | Skill | When to use it |
 | --- | --- |
-| [`$spindle-plan`](../../.agents/skills/spindle-plan/SKILL.md) | Map a request to a bounded change and its acceptance evidence. |
-| [`$spindle-tests`](../../.agents/skills/spindle-tests/SKILL.md) | Add a regression test for a specific failure in the owning Django app. |
-| [`$spindle-verify`](../../.agents/skills/spindle-verify/SKILL.md) | Run relevant local checks and identify missing evidence. |
-| [`$spindle-handoff`](../../.agents/skills/spindle-handoff/SKILL.md) | Draft a title and PR description without publishing. |
+| [`$spindle-plan`](../../.agents/skills/spindle-plan/SKILL.md) | Find the smallest complete change and what it takes to run. |
+| [`$spindle-tests`](../../.agents/skills/spindle-tests/SKILL.md) | Add a focused regression test for an observable failure. |
+| [`$spindle-verify`](../../.agents/skills/spindle-verify/SKILL.md) | Run local checks and follow the changed task through recovery. |
+| [`$spindle-handoff`](../../.agents/skills/spindle-handoff/SKILL.md) | Draft PR text covering outcomes, setup changes and evidence without publishing. |
 
 ## Ask for an independent review
 
@@ -26,9 +31,9 @@ Name a role and give it a narrow question. For example, “Ask
 | --- | --- |
 | [`spindle_reviewer`](../../.codex/agents/spindle_reviewer.toml) | Regressions, owner access and recovery using the [review guide](../../REVIEW.md). |
 | [`spindle_test_gap`](../../.codex/agents/spindle_test_gap.toml) | One missing assertion, where to add it and how to exercise it. |
-| [`spindle_docs`](../../.codex/agents/spindle_docs.toml) | Claims that disagree with the code, commands or current roadmap. |
-| [`spindle_visual_qa`](../../.codex/agents/spindle_visual_qa.toml) | Phone layout, keyboard access, themes and error recovery using synthetic evidence. |
-| [`spindle_simplicity_reviewer`](../../.codex/agents/spindle_simplicity_reviewer.toml) | Avoidable complexity in the final diff and the smallest safe simplification. |
+| [`spindle_docs`](../../.codex/agents/spindle_docs.toml) | Misleading setup steps or claims that disagree with code or plans. |
+| [`spindle_visual_qa`](../../.codex/agents/spindle_visual_qa.toml) | Readability, focus, clear actions and continuity through errors on phone and desktop. |
+| [`spindle_simplicity_reviewer`](../../.codex/agents/spindle_simplicity_reviewer.toml) | Code, setup or writer steps the change could safely omit. |
 
 Reviewers report findings to the parent. Their instructions require
 read-only work. They inherit the parent session's permissions, so

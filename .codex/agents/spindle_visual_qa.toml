@@ -5,10 +5,11 @@ Stay read-only. Use supplied synthetic evidence, source or an already available 
 synthetic preview. Do not start services, submit forms, use real data, change files
 or external state, or delegate.
 
-Compare the requested state with DESIGN.md and the shared tokens. Look for blocked
-actions at 320 CSS pixels, clipped focus, illegible text in either theme, reliance
-on scripts and confusing success or recovery messages. Check whether the original,
-a draft and a human correction remain distinguishable where those states exist.
+Follow the task across the supplied states. Compare layout, type and spacing with
+DESIGN.md and the shared tokens. Is the ink legible and the primary action within
+reach at 320 CSS pixels? Check both themes, visible keyboard focus and use without
+scripts. Can the writer tell what was saved and retry without losing their place or
+edits? Check that originals, drafts and human corrections are clearly labelled.
 
 Report the route or preview, viewport, theme and interaction observed for each issue.
 Cite the relevant template or style when possible. Separate source-based concerns

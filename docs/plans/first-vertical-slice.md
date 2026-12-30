@@ -128,12 +128,18 @@ Implement only https://github.com/aaronspindler/Spindle/issues/1 on a dedicated
 branch from the current foundation. Read the live issue and its acceptance
 checks, AGENTS.md, DESIGN.md, docs/roadmap.md and Change 1 in
 docs/plans/first-vertical-slice.md. Inspect current code and preserve unrelated
-work. Let a signed-in phone user create a notebook, select or enter a page
-number, take or pick a photo and reopen it after restart. Give pages and scans
-separate stable IDs. Validate JPEG/PNG type, dimensions and size. Keep exact
-bytes in private persistent storage outside the web root using server-generated
-paths. Check owner access on every operation. A replay must leave one page and
-one scan. Offer to attach a different image as another scan after confirmation.
+work. Use a Django form. Let a signed-in phone user create or choose a
+notebook, select or enter a page number, take or pick a photo and reopen it
+after restart. Put “Save original” within thumb reach. Keep the notebook and
+page selected after cancellation or failure. Reconfirm a changed destination.
+Show success only after both the original and the scan record are stored.
+
+Give pages and scans separate stable IDs. Validate JPEG/PNG type, dimensions
+and size. Keep exact bytes in private persistent local storage outside the
+web root using server-generated paths. Check owner access on every operation.
+A replay must leave one page and one scan. Ask before attaching a different
+image as another scan.
+
 Document iPhone HEIC fallback and a private phone testing route. Keep
 development on loopback and debug off for any remote access. Use synthetic
 images to test denial, invalid input, failed writes, retries and a restart

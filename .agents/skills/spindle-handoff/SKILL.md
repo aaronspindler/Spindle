@@ -13,10 +13,12 @@ Write a short imperative title and fill the
 [PR template](../../../.github/pull_request_template.md) using the
 [contribution guide](../../../CONTRIBUTING.md#request-review).
 
-- Explain the outcome for the writer or contributor. Link a matching issue
-  when one exists and pair its acceptance checks with evidence or open gaps.
-- Explain relevant ownership, storage, compatibility, retry, recovery and
-  disclosure effects. Distinguish implemented behavior from plans.
+- Lead with what the writer or contributor can do. For UI changes, describe
+  the main action and how to resume after a failure. Link a matching issue
+  if one exists. Pair acceptance checks with evidence or open gaps.
+- Call out any extra setup, upgrades or backup steps for a self-hoster.
+  Cover changes to ownership, storage, compatibility, retries, recovery
+  and disclosure. Distinguish implemented behavior from plans.
 - Include actual commands and results. Leave unsupported checkboxes empty.
   Separate local results, hosted checks and manual device or vault evidence.
 

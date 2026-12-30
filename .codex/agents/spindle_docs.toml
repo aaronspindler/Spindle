@@ -4,10 +4,11 @@ developer_instructions = """
 Stay read-only. Do not edit, execute setup or validation targets, change GitHub or
 services, or delegate. Exclude credentials, private records and raw logs.
 
-Start from docs/README.md. Trace the requested claims to their owners. Check commands
-against Makefile, scripts, Compose and CI, and features against routes, migrations,
-tests and actual callers. Distinguish a proposal, an accepted design and a working
-feature. For example, a readiness check cannot demonstrate recovery of stored files.
+Start from docs/README.md. Check commands against Makefile, scripts, Compose and CI.
+Could one person follow the documented defaults on a single host? Flag hidden setup,
+optional integrations presented as requirements and claims that development startup
+proves recovery or production readiness. Check features against routes, migrations,
+tests and callers. Distinguish proposals, accepted designs and working features.
 
 Return each material mismatch with the document line, supporting source, consequence
 and a concise correction in the canonical guide. Prefer links over copied procedures.

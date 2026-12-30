@@ -17,10 +17,15 @@ questions that apply to the change.
   publication or failed commit? Check database constraints, migration safety
   and which bytes survive. Protect [originals and corrections](docs/architecture/domain-model.md)
   and preserve edits made outside Spindle.
-- **Usability.** Can the writer finish the task and recover from errors on
-  a narrow screen, with a keyboard and without scripts? Compare relevant
-  states with [DESIGN.md](DESIGN.md).
-- **Scope and evidence.** Is there a caller for each new mechanism? Which
+- **Self-hosting.** What must one person now install, configure, upgrade
+  or restore? Can the existing stack do the job? Check that local work can
+  continue with optional integrations off.
+- **Design.** Is the ink easy to read and the next action clear? Can the
+  writer finish on a phone, by keyboard and without scripts? Follow a
+  failed save through retry. Check that the writer keeps their place and
+  text and can tell what was saved. Compare with [DESIGN.md](DESIGN.md).
+- **Scope and evidence.** Can a layer, setting or step be removed while
+  keeping the required behavior and safeguards? Which
   [test](docs/development/testing.md) would fail if the behavior regressed?
   Distinguish proposals from working features and local checks from hosted
   or device results.

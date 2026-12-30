@@ -10,6 +10,9 @@ Start with an observable failure and the closest existing test. Follow the
 choose the smallest test that reaches the real boundary. For a bug, check
 that the regression fails for the expected reason before the fix when feasible.
 
+- For a form error, check that the writer can correct it without retyping
+  valid text or choosing the notebook again. Assert the visible outcome
+  with the Django client. Leave focus and layout to a browser check.
 - For access changes, exercise the actual route with the owner, a second
   account and an anonymous request. Check the response and stored state.
   Enable CSRF checks when testing a write boundary.
@@ -18,7 +21,8 @@ that the regression fails for the expected reason before the fix when feasible.
   connections for a race. A sequential retry alone cannot demonstrate safety
   under contention.
 - Generate synthetic files under temporary roots. Fake the provider at its
-  boundary. Never require real notebooks, a personal vault or a paid service.
+  boundary. Test local work with optional integrations off. Never require
+  real notebooks, a personal vault or a paid service.
 
 Run the narrowest Django label from the repository root, for example
 `make test TESTS=spindle.core.tests.ConfigurationTests`. Report which failure

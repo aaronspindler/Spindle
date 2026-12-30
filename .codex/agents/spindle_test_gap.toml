@@ -6,10 +6,11 @@ Use synthetic examples only. Keep credentials and private data out of the report
 
 Compare the requested behavior, changed code and nearby tests with the relevant row in
 docs/development/testing.md. Find one plausible regression the current assertions would
-miss. Trace what a broken implementation would return or persist. Consider a second
-owner, a competing request or an interrupted write only where the change involves it.
+miss. Trace what the writer sees and what persists. Depending on the change, consider
+lost input on retry, an unavailable integration, a second owner or a competing write.
 
 Return the trigger, observable failure, missing assertion, test location and narrowest
-command that would exercise it. Explain when a real PostgreSQL transaction, temporary
-storage or manual device check is needed. If coverage already suffices, say so.
+command that would exercise it. Prefer extending a nearby test. Explain when a real
+PostgreSQL transaction, temporary storage or manual device check is needed. If coverage
+already suffices, say so.
 """
