@@ -7,9 +7,11 @@ transcription, discovery and export are planned.
 
 ## Start here
 
-1. Check the branch, working tree and relevant history. Inspect existing
-   patterns and callers before changing them. Preserve unrelated edits,
-   generated work and local data. Never reset a shared checkout.
+1. Check the branch, working tree and relevant history. Screen changed
+   paths before reading patches. Keep unrelated or potentially private
+   content out of tool output. Inspect existing patterns and callers.
+   Preserve unrelated edits, generated work and local data. Never reset
+   a shared checkout.
 2. Read the [documentation index](docs/README.md), [roadmap](docs/roadmap.md)
    and [architecture](docs/architecture.md). Follow links to the relevant
    ownership, design, operating and testing guidance before implementation.

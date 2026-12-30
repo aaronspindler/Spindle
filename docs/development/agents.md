@@ -30,22 +30,42 @@ Name a role and give it a narrow question. For example, “Ask
 | [`spindle_visual_qa`](../../.codex/agents/spindle_visual_qa.toml) | Phone layout, keyboard access, themes and error recovery using synthetic evidence. |
 | [`spindle_simplicity_reviewer`](../../.codex/agents/spindle_simplicity_reviewer.toml) | Avoidable complexity in the final diff and the smallest safe simplification. |
 
-Reviewers report findings to the parent. Read-only is a duty in their
-instructions. They inherit the parent session's permissions, so restrict
-access there when needed. If a role is unavailable, use the linked
-instructions directly and identify any checks you could not perform.
+Reviewers report findings to the parent. Their instructions require
+read-only work. They inherit the parent session's permissions, so
+restrict access there when needed.
 
 ## Checking discovery
 
-Keep the tables and linked definitions together when renaming a tool.
-Run `make docs` to check the links. With the Codex CLI, start a fresh
-session in a trusted checkout and check the skill names in `/skills`.
-For a local check without a model turn, run this from the repository root.
+Keep both tables and their definitions together when renaming a tool.
+Run `make docs` to check links. From the repository root, use Python 3.12
+to check each reviewer's registered name against its file. Swapping two
+names would leave the list of available roles unchanged.
+
+```sh
+python3 - <<'PY'
+import tomllib
+from pathlib import Path
+
+roles = sorted(Path(".codex/agents").glob("*.toml"))
+if not roles:
+    raise SystemExit("No reviewer files found. Run from the repository root.")
+for path in roles:
+    if tomllib.loads(path.read_text())["name"] != path.stem:
+        raise SystemExit(f"Expected role {path.stem} in {path}")
+PY
+```
+
+Start a fresh Codex session in a trusted checkout and check the skills in
+`/skills`. To list matching names without a model turn, run the following
+from the repository root. Keep the unfiltered prompt private.
 
 ```sh
 codex debug prompt-input | grep -oE 'spindle_[a-z_]+: \{|spindle-[a-z-]+/SKILL\.md' | sort -u
 ```
 
-Compare the results with both tables. Keep the unfiltered prompt private.
-Discovery verifies what the client loaded. It cannot establish that a
-reviewer reached the right conclusion or that any project checks ran.
+Compare the results with both tables. To test invocation, ask the
+readiness question above and confirm the named reviewer returns evidence.
+If an ephemeral session reports `no rollout found`, give the reviewer a
+self-contained task with `fork_turns="none"` or retry in a normal session.
+If delegation is unavailable, apply the linked instructions directly and
+report the fallback.
