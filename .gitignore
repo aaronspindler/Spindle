@@ -12,9 +12,21 @@
 /scans/
 /backups/
 /pilot/
+/originals/
+/transcripts/
+/exports/
+/private/
+# Generate test images. Review any deliberately added artwork individually.
+*.[hH][eE][iI][cCfF]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[pP][dD][fF]
 *.sqlite3*
 *.dump
+*.sql
 *.sql.gz
+*.backup
 
 # Python environments, caches, packaging and test output
 .venv/
@@ -24,10 +36,12 @@ __pycache__/
 build/
 dist/
 .ruff_cache/
+.rumdl_cache/
 .pytest_cache/
 .mypy_cache/
 .coverage*
 htmlcov/
+coverage.xml
 staticfiles/
 *.log
 

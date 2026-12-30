@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spindle · Design system</title>
+    <link rel="stylesheet" href="../../spindle/core/static/core/tokens.css">
+    <link rel="stylesheet" href="preview.css">
+  </head>
+  <body>
+    <header>
+      <div class="identity"><span>Spindle</span> Design system</div>
+      <fieldset class="theme">
+        <legend>Preview theme</legend>
+        <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </fieldset>
+    </header>
+
+    <main>
+      <div class="signature">
+        <h1>Write on paper.<br><em>Follow the thread.</em></h1>
+        <svg aria-hidden="true" viewBox="0 0 412 230" fill="none">
+          <path stroke="var(--rule)" d="M0 32H412 M0 88H412 M0 144H412 M0 200H412"/>
+          <path stroke="currentColor" stroke-width="2"
+            d="M20 156 Q55 111 81 119 T161 155 M270 69 Q298 66 333 112 L392 76 M333 112 L362 170"/>
+          <path fill="currentColor"
+            d="M270 69 C331 -5 193 17 149 64 C118 98 164 111 200 126
+               C243 144 246 160 210 184 C167 213 93 207 104 168 C110 148 142 145 161 155
+               C113 133 72 176 110 202 C143 224 234 198 245 160
+               C259 119 164 107 159 83 C152 50 298 2 286 48 Q281 59 270 69Z"/>
+          <g fill="var(--canvas)" stroke="currentColor" stroke-width="3">
+            <circle cx="20" cy="156" r="5"/>
+            <circle cx="81" cy="119" r="7"/>
+            <circle cx="333" cy="112" r="7"/>
+            <circle cx="392" cy="76" r="5"/>
+            <circle cx="362" cy="170" r="5"/>
+          </g>
+        </svg>
+      </div>
+
+      <section>
+        <h2>Colour palette</h2>
+        <dl class="palette">
+          <div style="--sample: var(--accent)"><dt>Action</dt><dd>--accent</dd></div>
+          <div style="--sample: var(--ink)"><dt>Text</dt><dd>--ink</dd></div>
+          <div style="--sample: var(--muted)"><dt>Caption</dt><dd>--muted</dd></div>
+          <div style="--sample: var(--success)"><dt>Success</dt><dd>--success</dd></div>
+          <div style="--sample: var(--selected)"><dt>Selection</dt><dd>--selected</dd></div>
+          <div style="--sample: var(--inset)"><dt>Margin</dt><dd>--inset</dd></div>
+          <div style="--sample: var(--canvas)"><dt>Page</dt><dd>--canvas</dd></div>
+          <div style="--sample: var(--surface)"><dt>Field</dt><dd>--surface</dd></div>
+        </dl>
+      </section>
+
+      <div class="specimens">
+        <section>
+          <h2>Type and controls</h2>
+          <form autocomplete="off">
+            <label for="sample">Transcription sample</label>
+            <textarea id="sample" rows="4" aria-describedby="hint" spellcheck="false">The first plum blossom opened this morning.
+
+Draw the branch before the rain.</textarea>
+            <p id="hint">Try editing with invented text. This preview has no storage.</p>
+            <button type="reset">Reset sample</button>
+          </form>
+        </section>
+        <section>
+          <h2>Message examples</h2>
+          <ul class="messages">
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" stroke="var(--muted)">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7V12L15 14"/>
+              </svg>
+              <div><strong>Queued</strong>Waiting for transcription.</div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" stroke="var(--success)">
+                <circle cx="12" cy="12" r="9"/><path d="M8 12L11 15L16 9"/>
+              </svg>
+              <div><strong>Saved</strong>Page 12 has a new revision.</div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" stroke="var(--warning)">
+                <path d="M12 3L22 20H2Z M12 9V13 M12 16V16.2"/>
+              </svg>
+              <div><strong>Check the date</strong>The last digit is hard to read.</div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" stroke="var(--danger)">
+                <circle cx="12" cy="12" r="9"/><path d="M9 9L15 15 M9 15L15 9"/>
+              </svg>
+              <div><strong>Export stopped</strong>The file changed. Compare both versions.</div>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a href="../../DESIGN.md">Design guide</a>
+      <a href="../../spindle/core/static/core/tokens.css">CSS tokens</a>
+    </footer>
+  </body>
+</html>

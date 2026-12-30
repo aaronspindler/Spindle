@@ -1,0 +1,3 @@
+interface:
+  display_name: "Spindle Plan"
+  short_description: "Map a Spindle issue to changes and acceptance checks"
