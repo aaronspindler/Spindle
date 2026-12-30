@@ -1,0 +1,32 @@
+name: Feature request
+description: Describe a problem in the paper-to-archive workflow and how to tell it is solved.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read the roadmap and search existing issues first. Use fictional examples.
+        Do not include notebook contents, personal information or credentials.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Where does the workflow get in the way?
+      description: Describe the task, device, current workaround and who benefits.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should the writer be able to do?
+      description: Include one concrete acceptance example and what should stay out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: preservation
+    attributes:
+      label: Privacy and recovery
+      description: What data moves or changes? What should survive a failed save, retry or disconnected service?
+  - type: input
+    id: related
+    attributes:
+      label: Related issues or milestone
+      description: Link existing work and explain the gap. Avoid filing a duplicate.
