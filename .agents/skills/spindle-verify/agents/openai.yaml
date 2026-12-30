@@ -1,0 +1,3 @@
+interface:
+  display_name: "Spindle Verify"
+  short_description: "Run the relevant Spindle checks and report gaps"

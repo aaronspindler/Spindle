@@ -3,7 +3,8 @@
 New to the repository? [Run the scaffold](development/getting-started.md),
 read the [product journeys](product/requirements.md) and follow the
 [first slice](plans/first-vertical-slice.md) from a phone photograph to a
-readable file. [AGENTS.md](../AGENTS.md) is the entrypoint for coding agents.
+readable file. Coding agents start with [AGENTS.md](../AGENTS.md).
+See [Spindle skills and reviewers](development/agents.md) for example prompts.
 
 ## Know what exists
 

@@ -26,6 +26,9 @@ visible, including the less convenient failure paths. Use
 
 ## Request review
 
+Use the [review guide](REVIEW.md) to check the diff. The
+[project skills and reviewers](docs/development/agents.md) are optional.
+
 Explain the change from the writer's perspective, link the issue and map
 its acceptance checks to evidence. Report failures and skipped checks.
 Describe rollback and data recovery for changes to persistent state. Use
