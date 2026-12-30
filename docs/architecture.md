@@ -1,32 +1,86 @@
-# How Spindle will handle a page
+# Spindle architecture
 
-This is the design for [v0.1](roadmap.md). Only the Django service and PostgreSQL with pgvector are implemented.
+The first design test is simple. If a handwriting model goes away or a vault
+disappears, a writer should still be able to reopen the original and read the
+last correction.
 
-## Identity and preservation
+## Today
 
-A notebook has a stable ID and a human-readable label. A page has its own ID, a notebook and a position. Renaming a notebook or changing a position keeps the page ID intact. Start with one Markdown file per physical page. Future logical notes can reference passages on several pages.
+The [development stack](../compose.yaml) runs one Django 5.2 project
+on Python 3.12 with PostgreSQL 16. The
+[initial migration](../spindle/core/migrations/0001_enable_vector.py) enables
+pgvector. The database holds Django's own records. There are no notebook
+models, upload endpoints, AI services, vault mounts or search indexes.
 
-Each scan records the page ID, timestamp, byte digest and private original location. Preserve the original bytes. Use a separate derivative for display or recognition when conversion is necessary. A repeated upload of the same bytes for the same page is idempotent. Two different photographs of a page require explicit association with that page.
+[URLs](../spindle/urls.py) lead to the development page at `/`, the Django
+admin at `/admin/` and readiness at `/health/`. The
+[readiness query](../spindle/core/views.py) checks for the extension. A 200
+response says nothing about storage durability, background jobs or production
+readiness. The page can explain an unavailable database while the probe
+returns 503.
 
-A transcription attempt belongs to one scan. Preserve its provider, model, prompt version, output and state. Approved revisions belong to the page. A delayed recognition result can only create a draft. User edits always require an explicit decision to replace.
+## Accepted boundaries
 
-## Ownership and recovery
+Keep one Django codebase and one relational database. Add a domain only when
+an issue needs a caller. These are ownership boundaries within the monolith.
+An app can initially cover several closely related operations.
 
-| Record | Authoritative store | Recovery rule |
+| Boundary | Owns | Should never do |
 | --- | --- | --- |
-| Original photographs | Private file storage | Back up every revision and verify byte digests on restore |
-| Page IDs, scan history, approved revisions and export state | PostgreSQL | Back up with the original files |
-| Obsidian edits and personal links | User vault | Preserve externally changed files until reviewed |
-| Embeddings and suggestions | Derived database records | Rebuild from approved text and the recorded model version |
+| Capture | Owner, notebook, page order, scans and private storage | Treat a label, QR code or path as permission |
+| Review | Attempts, text revisions and explicit approval | Let a decoder, model or export replace a correction |
+| Processing | Durable work, bounded retries, provider calls | Hold a database lock through inference |
+| Discovery | Passages, search and graph evidence | Promote guesses to the writer's text |
+| Export | Destination, last publication and conflict detection | Treat an external edit as disposable |
+| Django project and core | Settings, routing, admin and readiness | Accumulate unrelated business rules |
 
-For the first release Spindle exports reviewed text to a dedicated directory in an existing vault. No plugin or running Obsidian process is needed to write these files. The user controls synchronization between devices.
+Use ordinary Django forms, templates and views. Keep transactions close to
+the records they protect. Give each multi-step operation one clear owner.
+A worker can call the same code later. See the [decision records](decisions/README.md)
+for alternatives and conditions for revisiting these choices.
 
-Use a stable page ID in frontmatter and the filename. Keep the full approved transcription in the body alongside the notebook, page number and a relative image embed. Stage new files next to their destinations and publish the image before the Markdown. Record the last exported revision, path and digest. Compare before every update, skip identical output and preserve conflicting changes for review. If an ID is missing or ambiguous after a rename, stop the export for that page.
+## Proposed flow
 
-## Processing and discovery
+Solid paths show the manual slice. Dashed paths illustrate later, independent
+work. None of the notebook flow is implemented.
 
-Start with one Django codebase and service boundaries for capture, recognition, export and retrieval. Introduce a worker when recognition starts. Persist job state, retry transient failures and use a fake provider in automated tests. Never send a real page to a remote provider without explicit configuration.
+```mermaid
+flowchart TD
+    Phone[Signed-in browser] --> Capture
+    Capture --> Files[(Private originals)]
+    Capture --> DB[(PostgreSQL)]
+    Files --> Review[Review in Django]
+    DB --> Review
+    Review -->|Approve| DB
+    DB -->|Approved revision| Export
+    Files -->|Original copy| Export
+    Export -->|Check then publish| Vault[Optional local vault]
+    Files -.-> Worker[Recognition worker]
+    Worker -.->|Draft| Review
+    DB -.->|Approved passages| Discovery[Text, vector and graph queries]
+```
 
-Keyword search covers approved text first. Later, use PostgreSQL text ranking and pgvector similarity to retrieve passages from the same corpus. Track the embedding model and text revision so updates can invalidate stale results. Skip generated links when embedding.
+- Start with the [first vertical slice](plans/first-vertical-slice.md) and the
+  [domain model and data ownership](architecture/domain-model.md).
+- Follow [security and privacy](architecture/security-and-privacy.md) across
+  boundaries. Check the [recovery plan](deployment/backup-and-restore.md)
+  before adding persistent files.
+- [Processing](architecture/processing-pipeline.md) and
+  [model evaluation](architecture/ai-providers.md) define the draft path.
+- [Search and relationships](architecture/search-and-retrieval.md) and
+  [Markdown export](architecture/obsidian-integration.md) consume reviewed
+  sources independently. An integration outage cannot block local work.
 
-Notebook order and approved entity matches can produce real Markdown links. Similarity suggests a relationship with a supporting passage. Keep weak matches out of the permanent graph. Preserve user links when regenerating Spindle's section. Revisit a dedicated graph service only if measured workloads justify it.
+## Lessons from related projects
+
+These are design references. No implementation, prompts or assets are
+incorporated from them.
+
+| Reference | Observation and choice for Spindle |
+| --- | --- |
+| [Paperless-ngx](https://docs.paperless-ngx.com/usage/) | Keeping source documents alongside processed copies makes OCR reversible. Keep every accepted photo even when a display copy is easier to read. |
+| [Immich](https://docs.immich.app/administration/backup-and-restore/) | Photo files and database metadata need coordinated recovery. Test restoration of their associations as well as their bytes. |
+| [Atomic](https://github.com/kenforthewin/atomic) | Connected units of knowledge and separate model tasks suggest a role for logical notes. Preserve paper order even when ideas are reorganized. |
+| [Mycelium Mind](https://github.com/pkcpkc/mycelium-mind) | Its compiled Markdown and graph views illustrate the value of navigable files. Limit regeneration to identifiable content the writer can inspect. |
+| [Project Mnemosyne](https://github.com/Simmak7/project-Mnemosyne) | Combining lexical and vector retrieval is useful for mixed material. Evaluate them separately against handwritten names and remembered ideas first. |
+| [Smart Connections](https://github.com/brianpetro/obsidian-smart-connections) | Local related excerpts can explain why two passages belong together. Show that evidence inside Spindle even without Obsidian. |
