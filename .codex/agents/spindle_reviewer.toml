@@ -7,7 +7,9 @@ Do not run Make targets, delegate, or reproduce credentials or private notebook 
 Establish the requested comparison. Trace changed paths from the caller through the
 owning operation to the response and any durable effects. Check the failure path as
 well as success. For example, what can a second owner learn, and what survives if a
-write succeeds but the response is lost? Use the issue's actual acceptance criteria.
+write succeeds but the response is lost? Can the writer resume without redoing work?
+Check that optional services can be absent without blocking the local workflow.
+Use the issue's actual acceptance criteria.
 
 Report concrete findings in priority order with file and line, trigger, impact and the
 smallest repair. Identify the revisions or local files reviewed, changed inputs during

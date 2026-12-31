@@ -1,3 +1,3 @@
 interface:
   display_name: "Spindle Tests"
-  short_description: "Add a focused Django regression test for Spindle"
+  short_description: "Test a Spindle failure or retry with synthetic data"
